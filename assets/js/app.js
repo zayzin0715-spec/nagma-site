@@ -159,13 +159,13 @@ var PATH=NAGMA_PATH, SECOF=NAGMA_SECOF;
   document.querySelectorAll('.illo.dark').forEach(e=>e.classList.remove('dark','boxed'));
   /* listing-style photo mosaic under each page title */
   const MOS={about:['IMG-01_office-exterior.jpg','IMG-05_lounge.jpg','IMG-02_cafeteria.jpg','IMG-03_meeting-room.jpg','IMG-04_workspace.jpg'],
-    team:['news-event-yearend.jpg','IMG-08_workshop.jpg','IMG-10_education.jpg','IMG-09_event.jpg','IMG-03_meeting-room.jpg'],
+    team:['news-event-yearend.jpg','IMG-08_workshop.jpg','IMG-10_education.jpg','IMG-09_event.jpg','IMG-03_meeting-room.jpg','IMG-11_etc.jpg'],
     'about-vision':['IMG-08_workshop.jpg','IMG-10_education.jpg','IMG-09_event.jpg','IMG-11_etc.jpg','IMG-03_meeting-room.jpg'],
     'about-rnd':['IMG-04_workspace.jpg','IMG-06_office-detail.jpg','IMG-03_meeting-room.jpg','IMG-10_education.jpg','!news-poster-bio.jpg'],
     news:['!news-poster-bio.jpg','news-video-01.jpg','!news-cert-lab.jpg','!news-press-01.jpg','!news-cert-patent.jpg'],
     contact:['IMG-01_office-exterior.jpg','@radar','IMG-05_lounge.jpg','IMG-06_office-detail.jpg','IMG-16_gym.jpg']};
   Object.entries(MOS).forEach(([pg,list])=>{const w=document.querySelector(`.page[data-page="${pg}"] .sub-hero .wrap`);if(!w)return;
-    const m=document.createElement('div');m.className='mosaic';
+    const m=document.createElement('div');m.className=list.length>5?'mosaic m6':'mosaic';
     m.innerHTML=list.map(x=>x[0]==='@'?`<div class="illo" data-illo="${x.slice(1)}"></div>`:x[0]==='!'?`<div class="contain"><img src="${PH[x.slice(1)]}" alt=""></div>`:`<div><img src="${PH[x]}" alt=""></div>`).join('');
     w.appendChild(m)});
   /* sub-nav: move to top of each page, add page title + CTA */
