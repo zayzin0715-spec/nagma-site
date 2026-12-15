@@ -726,3 +726,19 @@ window.MMEDIA={"V23282": "/assets/video/V23282.mp4", "V31771": "/assets/video/V3
     if(!w.children.length) w.remove();
   });
 })();
+/* ---------- 사진 크게 보기 (클릭하면 열고, 닫으면 바로 사라짐) ---------- */
+(function(){
+  const box=document.createElement('div');
+  box.className='lbox'; box.hidden=true;
+  box.innerHTML='<button class="lbox-x" type="button" aria-label="닫기">×</button><img alt="">';
+  document.body.appendChild(box);
+  const im=box.querySelector('img');
+  function close(){box.hidden=true;im.removeAttribute('src');document.documentElement.style.overflow=''}
+  document.addEventListener('click',e=>{
+    if(!box.hidden){close();return}
+    const t=e.target.closest('.mosaic img, .ph img');
+    if(!t||!t.src)return;
+    im.src=t.currentSrc||t.src; box.hidden=false; document.documentElement.style.overflow='hidden';
+  });
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
+})();

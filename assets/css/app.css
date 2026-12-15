@@ -1032,3 +1032,11 @@ footer .copy-mail{color:#fff!important;border-color:#3A3F47!important;background
   .mm-spec{text-shadow:0 1px 10px rgba(0,0,0,.6)}
 }
 .mm-hero .hl,.mm-lead em{font-style:normal!important}
+
+/* ---------- 사진 크게 보기 ---------- */
+.lbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lbox[hidden]{display:none}
+.lbox img{max-width:min(1500px,96vw);max-height:92vh;object-fit:contain;border-radius:10px;cursor:default}
+.lbox-x{position:absolute;top:14px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.lbox-x:hover{background:rgba(255,255,255,.28)}
+.mosaic img,.ph img{cursor:zoom-in}
