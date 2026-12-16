@@ -10,6 +10,7 @@ var PATH=NAGMA_PATH, SECOF=NAGMA_SECOF;
 
   /* ---------- data ---------- */
   const NEWS=[
+ {d:'2026.12.16',img:'news-press-04.jpg',fit:'photo',c:'press',cl:'PRESS',src:'경기신문',t:'나그마, 인천 AI·AX 기술혁신 협의체 기술분과 회원사 참여',s:'인천 AI 산업 108개 기업·기관이 참여하는 인천 AI·AX 기술혁신 협의체가 12월 16일 송도 경원재에서 출범했습니다. 나그마는 기술분과 회원사로 참여해 글로벌 AI 허브 인천 유치를 비롯한 공동 과제에 함께합니다.',u:'https://www.kgnews.co.kr/news/article.html?no=924087'},
     {d:'2026.12.14',img:'news-event-yearend.jpg',fit:'photo',c:'event',cl:'EVENT',t:'2026 나그마 송년의 밤',s:'한 해를 함께 달려온 구성원이 모여 2026년을 마무리했습니다. 올해의 성과를 돌아보고 2027년을 함께 준비하는 자리였습니다.',u:''},
     {d:'2026.11.30',img:'news-press-03.jpg',fit:'photo',c:'press',cl:'PRESS',src:'빅데이터뉴스',t:'나그마 이건호 대표, "2027년 제약·바이오 산업 AI 전환 핵심은 데이터 통합"',s:'이건호 대표가 2027년 제약·바이오 AI 전환의 3대 키워드로 의료진 커뮤니케이션 개인화, AI 의미 검색 기반 사내 지식 활용, 다채널 통합 관리를 제시했습니다. 기술보다 실제 업무에 쓸 수 있는 데이터 환경 마련이 출발점이라는 점을 짚었습니다.',u:'https://m.thebigdata.co.kr/view.php?ud=20261130103107748337600e7ec7_23'},
     {d:'2026.10.26',img:'news-press-02.jpg',fit:'photo',c:'press',cl:'PRESS',src:'IT비즈뉴스',t:'제약바이오 "데이터 통합이 AX의 출발점" — 나그마, 제약 전문 IT 파트너 입지 강화',s:'제약·바이오 업계의 DX가 AX로 확장되면서 부서별로 흩어진 데이터 통합이 핵심 과제로 떠올랐습니다. HCP 포털·웨비나·통합 메시징·LMS·AI 서비스를 개발하고 운영해 온 나그마의 역할을 다뤘습니다.',u:'https://www.itbiznews.com/news/articleView.html?idxno=229121'},
@@ -23,7 +24,7 @@ var PATH=NAGMA_PATH, SECOF=NAGMA_SECOF;
   const ACT=[['IMG-08_workshop.jpg','워크샵'],['IMG-09_event.jpg','사내 행사'],['IMG-10_education.jpg','교육·세미나'],['IMG-11_etc.jpg','기타 활동']];
 
   /* ---------- builders ---------- */
-  const PH=["IMG-01_office-exterior.jpg", "IMG-02_cafeteria.jpg", "IMG-16_gym.jpg", "IMG-05_lounge.jpg", "IMG-17_pingpong.jpg", "IMG-03_meeting-room.jpg", "IMG-04_workspace.jpg", "IMG-06_office-detail.jpg", "IMG-08_workshop.jpg", "IMG-09_event.jpg", "IMG-10_education.jpg", "IMG-11_etc.jpg", "news-poster-bio.jpg", "news-press-01.jpg", "news-cert-lab.jpg", "news-video-01.jpg", "news-cert-patent.jpg", "news-press-02.jpg", "news-press-03.jpg", "news-event-yearend.jpg"].reduce((o,k)=>(o[k]=IMG+k,o),{});
+  const PH=["IMG-01_office-exterior.jpg", "IMG-02_cafeteria.jpg", "IMG-16_gym.jpg", "IMG-05_lounge.jpg", "IMG-17_pingpong.jpg", "IMG-03_meeting-room.jpg", "IMG-04_workspace.jpg", "IMG-06_office-detail.jpg", "IMG-08_workshop.jpg", "IMG-09_event.jpg", "IMG-10_education.jpg", "IMG-11_etc.jpg", "news-poster-bio.jpg", "news-press-01.jpg", "news-cert-lab.jpg", "news-video-01.jpg", "news-cert-patent.jpg", "news-press-02.jpg", "news-press-03.jpg", "news-event-yearend.jpg", "news-press-04.jpg"].reduce((o,k)=>(o[k]=IMG+k,o),{});
   const NI=NEWS.map(n=>n.img), DOC=new Set(NEWS.filter(n=>n.fit==='doc').map(n=>n.img));
   document.querySelectorAll('[data-ph-img]').forEach(el=>{el.insertAdjacentHTML('afterbegin',`<img src="${PH[el.dataset.phImg]}" alt="">`)});
   document.querySelectorAll('[data-ph]').forEach(el=>{el.innerHTML=`<img src="${PH[el.dataset.ph]}" alt="">`});
