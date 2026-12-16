@@ -1040,3 +1040,4 @@ footer .copy-mail{color:#fff!important;border-color:#3A3F47!important;background
 .lbox-x{position:absolute;top:14px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .lbox-x:hover{background:rgba(255,255,255,.28)}
 .mosaic img,.ph img{cursor:zoom-in}
+[data-zoom]{cursor:zoom-in}

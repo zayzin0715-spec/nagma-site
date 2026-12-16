@@ -34,8 +34,8 @@ var PATH=NAGMA_PATH, SECOF=NAGMA_SECOF;
   setHTML('spaceGallery',SPACE.map(fig).join(''));
   setHTML('actGallery',ACT.map(fig).join(''));
 
-  const extra=n=>n.u?`<span class="go">${n.c==='video'?'영상 보기':'기사 보기'} ↗</span>`:`<span class="go none">—</span>`;
-  const href=n=>n.u?`href="${n.u}" target="_blank" rel="noopener"`:`href="/news/"`;
+  const extra=n=>n.u?`<span class="go">${n.c==='video'?'영상 보기':'기사 보기'} ↗</span>`:`<span class="go">사진 보기</span>`;
+  const href=n=>n.u?`href="${n.u}" target="_blank" rel="noopener"`:`data-zoom="${PH[n.img]}"`;
   setHTML('homeNews',NEWS.slice(0,3).map((n,i)=>`<a class="card" ${href(n)}><div class="thumb${DOC.has(n.img)?' framed':''}"><img src="${PH[n.img]}" alt=""><span class="tag">${n.cl}</span></div><div class="meta">${n.d}${n.src?' · <span>'+n.src+'</span>':''}</div><h3>${n.t}</h3><p>${n.s}</p></a>`).join(''));
   const nlist=document.getElementById('nlist');
   function renderNews(f){
@@ -736,9 +736,12 @@ window.MMEDIA={"V23282": "/assets/video/V23282.mp4", "V31771": "/assets/video/V3
   function close(){box.hidden=true;im.removeAttribute('src');document.documentElement.style.overflow=''}
   document.addEventListener('click',e=>{
     if(!box.hidden){close();return}
-    const t=e.target.closest('.mosaic img, .ph img');
-    if(!t||!t.src)return;
-    im.src=t.currentSrc||t.src; box.hidden=false; document.documentElement.style.overflow='hidden';
+    const z=e.target.closest('[data-zoom]');
+    const t=z||e.target.closest('.mosaic img, .ph img');
+    if(!t)return;
+    const src=z?z.dataset.zoom:(t.currentSrc||t.src);
+    if(!src)return;
+    im.src=src; box.hidden=false; document.documentElement.style.overflow='hidden';
   });
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
 })();
